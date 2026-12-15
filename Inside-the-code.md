@@ -86,7 +86,9 @@ The app is a small web server at `127.0.0.1`, which only this computer can reach
 | `GET /api/update` | Whether there is a new version |
 | `POST /api/google`, `/api/login` | Sign in with Google or with an app password |
 | `POST /api/client` | Save the Google key |
-| `POST /api/trash`, `/api/spam` | Move emails |
+| `POST /api/trash`, `/api/spam`, `/api/keep` | Move emails, or all but the newest ones |
+| `POST /api/read`, `/api/archive` | Mark emails as read, or archive them |
+| `POST /api/undo` | Take back the last change |
 | `POST /api/unsubscribe`, `/api/find` | Unsubscribe, or find the unsubscribe link |
 | `POST /api/period`, `/api/lang`, `/api/theme` | Change the period, the language or the theme |
 | `POST /api/update`, `/api/logout` | Install the new version, or sign out |

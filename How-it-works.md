@@ -57,19 +57,25 @@ flowchart TD
     button -->|"Unsubscribe"| unsub["The app unsubscribes you<br>from each sender"]
     button -->|"Spam"| spam["The emails move to Spam"]
     button -->|"Trash"| trash["The emails move to Trash"]
+    button -->|"Keep the newest"| keep["Older emails move to Trash"]
     spam --> starred["Starred emails stay where they are"]
     trash --> starred
+    keep --> starred
 ```
 
 | Button | What happens | Can you undo it? |
 | --- | --- | --- |
 | **Unsubscribe** | The app asks the sender to stop, see below | You can sign up again on the sender's website |
-| **Spam** | The emails move to Spam | Yes, for 30 days: then Gmail empties Spam |
-| **Trash** | The emails move to Trash | Yes, for 30 days: Gmail keeps Trash that long |
+| **Spam** | The emails move to Spam | Yes: **Undo** right away, or in Gmail for 30 days, then Gmail empties Spam |
+| **Trash** | The emails move to Trash | Yes: **Undo** right away, or in Gmail for 30 days, Gmail keeps Trash that long |
+| **Keep the newest…** | Each sender keeps as many newest emails as you choose, the older ones move to Trash | The same as Trash |
+| **Archive** | The emails leave Inbox and stay in All Mail | Yes: **Undo**, or move them to Inbox in Gmail |
+| **Mark as read** | The emails become read | Yes: **Undo**, or mark them unread in Gmail |
 
 ![The app asks before it moves emails](https://raw.githubusercontent.com/wiki/sebetelist/gmail-cleanup/images/en-confirm.png)
 
 - Nothing is deleted for good.
+- After each step a note at the bottom shows what was done. Its **Undo** button takes the step back.
 - Starred emails always stay, even when the whole sender is ticked.
 - Only the emails in the chosen tab and period move.
 

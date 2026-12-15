@@ -66,4 +66,4 @@ There is nobody else, and no server of ours in the middle.
 - **Other websites can't use the app.** It listens only on this computer, and every request must carry a random key that only the app's own page knows.
 - **Emails come from strangers,** so the app limits how much of each email it reads. It sends unsubscribe requests only to public websites, never to your router or to this computer, and doesn't follow redirects.
 - **Reading is private.** Emails open with pictures blocked and stay unread in Gmail.
-- **Nothing is lost by mistake.** Emails go to Trash or Spam and are never deleted for good. Starred emails stay.
+- **Nothing is lost by mistake.** Emails go to Trash or Spam and are never deleted for good. Starred emails stay. The last step can be undone with one click.
