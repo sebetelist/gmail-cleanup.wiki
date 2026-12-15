@@ -46,24 +46,13 @@ An arrow means "uses". `emails.py` and `updates.py` use no other part, so they a
 ## What happens when you click Trash
 
 ```mermaid
-sequenceDiagram
-    actor You
-    participant Page as page.html
-    participant Server as server.py
-    participant App as app.py
-    participant Imap as gmail.py
-    participant Gmail
-    You->>Page: Trash
-    Page->>Server: POST /api/trash with the page's key
-    Server->>App: move these senders to Trash
-    App->>Imap: which of these emails are starred now?
-    Imap->>Gmail: SEARCH FLAGGED
-    App->>Imap: move the rest, 400 at a time
-    Imap->>Gmail: UID MOVE to Trash
-    Gmail-->>Imap: done
-    App-->>Server: 680 moved, 0 failed
-    Server-->>Page: the result
-    Page-->>You: the senders leave the list
+flowchart TD
+    you(["You click Trash"]) --> page["page.html sends POST /api/trash with the page's key"]
+    page --> server["server.py checks the key"]
+    server --> app["app.py picks the ticked emails, without the starred ones"]
+    app --> stars["gmail.py asks Gmail which of them are starred now"]
+    stars --> move["gmail.py moves the rest to Trash, 400 at a time"]
+    move --> done["The page shows how many moved and updates the list"]
 ```
 
 The app checks for stars again right before it moves anything, because you may have starred an email in Gmail after the app read it.
