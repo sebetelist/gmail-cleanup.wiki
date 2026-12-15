@@ -4,7 +4,6 @@
 
 ```mermaid
 stateDiagram-v2
-    direction LR
     state "Sign-in screen" as login
     state "Reading emails" as reading
     state "List of senders" as ready

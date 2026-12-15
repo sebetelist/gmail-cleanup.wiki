@@ -9,7 +9,7 @@ Gmail Cleanup shows who fills your Gmail, unsubscribes you from mailing lists an
 ## The big picture
 
 ```mermaid
-flowchart LR
+flowchart TD
     you(["You"]) --> page["The app's page<br>in your browser"]
     page <--> app["Gmail Cleanup<br>on your computer"]
     app <--> gmail[("Your Gmail")]

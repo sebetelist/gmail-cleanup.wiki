@@ -51,16 +51,16 @@ sequenceDiagram
     participant Page as page.html
     participant Server as server.py
     participant App as app.py
-    participant Box as gmail.py
+    participant Imap as gmail.py
     participant Gmail
     You->>Page: Trash
     Page->>Server: POST /api/trash with the page's key
     Server->>App: move these senders to Trash
-    App->>Box: which of these emails are starred now?
-    Box->>Gmail: SEARCH FLAGGED
-    App->>Box: move the rest, 400 at a time
-    Box->>Gmail: UID MOVE to Trash
-    Gmail-->>Box: done
+    App->>Imap: which of these emails are starred now?
+    Imap->>Gmail: SEARCH FLAGGED
+    App->>Imap: move the rest, 400 at a time
+    Imap->>Gmail: UID MOVE to Trash
+    Gmail-->>Imap: done
     App-->>Server: 680 moved, 0 failed
     Server-->>Page: the result
     Page-->>You: the senders leave the list
@@ -71,7 +71,7 @@ The app checks for stars again right before it moves anything, because you may h
 ## How the mailbox is read
 
 ```mermaid
-flowchart LR
+flowchart TD
     find["Find the emails of the period<br>and the Gmail tab of each"] --> batches["Split them<br>into batches of 400"]
     batches --> c1["Connection 1"]
     batches --> c2["Connection 2"]

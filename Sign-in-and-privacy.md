@@ -41,23 +41,15 @@ sequenceDiagram
 
 ## What stays where
 
-```mermaid
-flowchart LR
-    subgraph disk["Saved next to the app"]
-        key["google_client.json<br>your Google key"]
-        settings["settings.json<br>language, period, theme"]
-    end
-    subgraph memory["In memory, gone when the app quits"]
-        token["The access key<br>or the app password"]
-        list["Senders and email headers"]
-    end
-    subgraph gmail["In your Gmail"]
-        mail["Your emails"]
-    end
-```
+| Where | What | For how long |
+| --- | --- | --- |
+| `google_client.json`, next to the app | Your Google key | Until you delete the file |
+| `settings.json`, next to the app | The language, period and theme | Until you delete the file |
+| The app's memory | The access key or the app password, the senders and email headers | Until the app quits |
+| Your Gmail | Your emails | The app doesn't copy them anywhere |
 
 - `google_client.json` tells Google which app is asking. It gives no access to mail by itself, but don't share it.
-- Your emails stay in Gmail. The app keeps only what it needs to show the list, and only while it runs.
+- An email you open is read from Gmail each time and isn't saved.
 
 ## Who the app talks to
 
