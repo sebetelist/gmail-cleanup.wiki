@@ -20,15 +20,13 @@
 
 ```mermaid
 flowchart TD
-    push["A change reaches main on GitHub"] --> tests["Tests run on Linux, macOS and Windows"]
-    tests --> starts["The app starts and refuses requests without its key"]
-    starts --> exe["GmailCleanup.exe is built and started once"]
-    exe --> tag{"Is it a version tag, such as v1.3.0?"}
-    tag -->|"no"| test_build["The .exe is kept for 7 days as a test build"]
-    tag -->|"yes"| release["A release is published with the .exe"]
+    push["A change or a version tag reaches GitHub"] --> tests["Tests on Linux, macOS and Windows"]
+    tests --> exe["GmailCleanup.exe is built and started once"]
+    exe -->|"a change"| test_build["The .exe is kept for 7 days as a test build"]
+    exe -->|"a version tag, such as v1.3.0"| release["A release is published with the .exe"]
 ```
 
-The tests run with Python 3.10 and 3.14 on Linux, and with Python 3.14 on macOS and Windows. For a version tag, GitHub also checks that the tag matches `VERSION` in the code. Only the last step may change the repository, and it runs nothing but GitHub's own tools.
+The tests run with Python 3.10 and 3.14 on Linux, and with Python 3.14 on macOS and Windows. The app and the `.exe` are also started once and must refuse requests without their key. For a version tag, GitHub also checks that the tag matches `VERSION` in the code. Only the last step may change the repository, and it runs nothing but GitHub's own tools.
 
 ## Releasing a new version
 
